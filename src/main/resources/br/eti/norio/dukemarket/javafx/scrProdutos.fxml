@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.AnchorPane?>
+
+
+<AnchorPane id="AnchorPane" prefHeight="800.0" prefWidth="1035.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/26" fx:controller="br.eti.norio.dukemarket.javafx.controller.ScrProdutosController">
+   <children>
+      <AnchorPane layoutX="11.0" layoutY="10.0" prefHeight="517.0" prefWidth="1006.0" style="-fx-background-color: green;" />
+      <AnchorPane layoutX="10.0" layoutY="542.0" prefHeight="251.0" prefWidth="729.0" style="-fx-background-color: blue;" />
+      <AnchorPane layoutX="755.0" layoutY="542.0" prefHeight="251.0" prefWidth="264.0" style="-fx-background-color: yellow;" />
+   </children>
+</AnchorPane>
