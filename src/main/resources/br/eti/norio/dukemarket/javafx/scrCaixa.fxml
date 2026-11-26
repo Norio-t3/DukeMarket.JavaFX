@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane id="AnchorPane" prefHeight="720.0" prefWidth="1150.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.eti.norio.dukemarket.javafx.controller.ScrCaixaController">
+   <children>
+      <!-- Painel Esquerdo: Carrinho e Total -->
+      <AnchorPane layoutX="14.0" layoutY="14.0" prefHeight="692.0" prefWidth="630.0">
+         <children>
+            <Label fx:id="lblClienteStatus" layoutX="14.0" layoutY="14.0" prefHeight="30.0" prefWidth="602.0" text="CPF: Não informado">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+            </Label>
+
+            <TableView fx:id="tblCarrinho" layoutX="14.0" layoutY="52.0" prefHeight="530.0" prefWidth="602.0">
+               <columns>
+                  <TableColumn fx:id="tcoProduto" prefWidth="280.0" text="Produto" />
+                  <TableColumn fx:id="tcoQtd" prefWidth="85.0" text="Qtd." />
+                  <TableColumn fx:id="tcoUnitario" prefWidth="115.0" text="Unitário" />
+                  <TableColumn fx:id="tcoSubtotal" prefWidth="120.0" text="Subtotal" />
+               </columns>
+            </TableView>
+
+            <Label layoutX="14.0" layoutY="605.0" text="SUBTOTAL:">
+               <font>
+                  <Font name="System Bold" size="22.0" />
+               </font>
+            </Label>
+            <Label fx:id="lblTotalEsquerda" alignment="CENTER_RIGHT" layoutX="250.0" layoutY="598.0" prefHeight="45.0" prefWidth="366.0" text="R$   0,00">
+               <font>
+                  <Font name="System Bold" size="28.0" />
+               </font>
+            </Label>
+         </children>
+      </AnchorPane>
+
+      <!-- Painel Direito: Destaque, Leitor, Totais e Botões Touch -->
+      <AnchorPane layoutX="656.0" layoutY="14.0" prefHeight="692.0" prefWidth="480.0">
+         <children>
+            <Label fx:id="lblDestaqueNome" layoutX="14.0" layoutY="14.0" prefHeight="35.0" prefWidth="452.0" text="AGUARDANDO LEITURA...">
+               <font>
+                  <Font name="System Bold" size="20.0" />
+               </font>
+            </Label>
+            <Label fx:id="lblDestaqueInfo" layoutX="14.0" layoutY="49.0" prefHeight="25.0" prefWidth="452.0" text="Aproxime o código de barras do leitor">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+
+            <Label layoutX="14.0" layoutY="90.0" text="Código de Barras">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Label>
+            <TextField fx:id="txtCodBarras" layoutX="14.0" layoutY="112.0" onAction="#txtCodBarrasAction" prefHeight="42.0" prefWidth="452.0" promptText="Leia ou digite o código de barras">
+               <font>
+                  <Font size="16.0" />
+               </font>
+            </TextField>
+
+            <Label layoutX="14.0" layoutY="168.0" text="Último Produto Lido">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Label>
+            <TextField fx:id="txtProdutoAtual" editable="false" layoutX="14.0" layoutY="190.0" prefHeight="38.0" prefWidth="300.0">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </TextField>
+
+            <Label layoutX="326.0" layoutY="168.0" text="Preço Unitário">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Label>
+            <TextField fx:id="txtPrecoAtual" alignment="CENTER_RIGHT" editable="false" layoutX="326.0" layoutY="190.0" prefHeight="38.0" prefWidth="140.0">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </TextField>
+
+            <Label layoutX="14.0" layoutY="248.0" text="TOTAL A PAGAR">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+            </Label>
+            <Label fx:id="lblTotalDireita" alignment="CENTER_RIGHT" layoutX="14.0" layoutY="275.0" prefHeight="65.0" prefWidth="452.0" style="-fx-background-color: #e9ecef; -fx-padding: 10;" text="R$   0,00">
+               <font>
+                  <Font name="System Bold" size="34.0" />
+               </font>
+            </Label>
+
+            <!-- Botões Touch -->
+            <Button layoutX="14.0" layoutY="365.0" mnemonicParsing="false" onAction="#btnCatalogoClick" prefHeight="65.0" prefWidth="218.0" text="Produtos sem Código">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Button>
+            <Button layoutX="248.0" layoutY="365.0" mnemonicParsing="false" onAction="#btnDigitarCodigoClick" prefHeight="65.0" prefWidth="218.0" text="Digitar Código">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Button>
+
+            <Button layoutX="14.0" layoutY="445.0" mnemonicParsing="false" onAction="#btnInformarCpfClick" prefHeight="65.0" prefWidth="218.0" text="Informar CPF">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Button>
+            <Button layoutX="248.0" layoutY="445.0" mnemonicParsing="false" onAction="#btnCancelarClick" prefHeight="65.0" prefWidth="218.0" style="-fx-background-color: #f8d7da;" text="Cancelar Venda">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Button>
+
+            <Button layoutX="14.0" layoutY="530.0" mnemonicParsing="false" onAction="#btnFinalizarClick" prefHeight="90.0" prefWidth="452.0" style="-fx-background-color: #77b82a; -fx-text-fill: white;" text="FINALIZAR VENDA">
+               <font>
+                  <Font name="System Bold" size="22.0" />
+               </font>
+            </Button>
+         </children>
+      </AnchorPane>
+   </children>
+</AnchorPane>

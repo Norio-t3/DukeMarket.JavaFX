@@ -1,12 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 
-
-<AnchorPane id="AnchorPane" prefHeight="800.0" prefWidth="1035.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/26" fx:controller="br.eti.norio.dukemarket.javafx.controller.ScrProdutosController">
+<AnchorPane id="AnchorPane" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.eti.norio.dukemarket.javafx.controller.ScrProdutosController">
    <children>
-      <AnchorPane layoutX="11.0" layoutY="10.0" prefHeight="517.0" prefWidth="1006.0" style="-fx-background-color: green;" />
-      <AnchorPane layoutX="10.0" layoutY="542.0" prefHeight="251.0" prefWidth="729.0" style="-fx-background-color: blue;" />
-      <AnchorPane layoutX="755.0" layoutY="542.0" prefHeight="251.0" prefWidth="264.0" style="-fx-background-color: yellow;" />
+      <AnchorPane layoutX="14.0" layoutY="14.0" prefHeight="220.0" prefWidth="569.0">
+         <children>
+            <TableView fx:id="tblProduto" layoutX="-3.0" onMouseClicked="#tblProdutoOnMouseClicked" prefHeight="351.0" prefWidth="849.0">
+               <columns>
+                  <TableColumn fx:id="tcoId" prefWidth="75.0" text="ID" />
+                  <TableColumn fx:id="tcoCodBarras" prefWidth="75.0" text="Cod.Barras" />
+                  <TableColumn fx:id="tcoDescricao" prefWidth="217.0" text="Descrição" />
+                  <TableColumn fx:id="tcoQtd" prefWidth="102.0" text="Qtd." />
+                  <TableColumn fx:id="tcoValorCompra" prefWidth="78.0" text="\$ Compra" />
+                  <TableColumn fx:id="tcoValorVenda" prefWidth="78.0" text="\$ Venda" />
+                  <TableColumn fx:id="tcoDataCadastro" prefWidth="223.0" text="Data Cadastro" />
+               </columns>
+            </TableView>
+         </children>
+      </AnchorPane>
+      <AnchorPane layoutX="14.0" layoutY="376.0" prefHeight="199.0" prefWidth="535.0">
+         <children>
+            <Label layoutX="14.0" layoutY="14.0" prefHeight="25.0" prefWidth="69.0" text="ID" />
+            <Label layoutX="14.0" layoutY="42.0" prefHeight="25.0" prefWidth="69.0" text="Descrição" />
+            <Label layoutX="14.0" layoutY="71.0" prefHeight="25.0" prefWidth="69.0" text="Qtd." />
+            <Label layoutX="14.0" layoutY="101.0" prefHeight="25.0" prefWidth="79.0" text="Valor Venda" />
+            <Label layoutX="14.0" layoutY="130.0" prefHeight="25.0" prefWidth="79.0" text="Data Cadastro" />
+            <Label layoutX="216.0" layoutY="14.0" prefHeight="25.0" prefWidth="103.0" text="Cod. Barras" />
+            <Label layoutX="216.0" layoutY="71.0" prefHeight="25.0" prefWidth="103.0" text="Valor Compra" />
+            <TextField fx:id="txtId" layoutX="93.0" layoutY="14.0" prefHeight="25.0" prefWidth="96.0" />
+            <TextField fx:id="txtCodBarras" layoutX="304.0" layoutY="14.0" />
+            <TextField fx:id="txtDescricao" layoutX="93.0" layoutY="42.0" prefHeight="25.0" prefWidth="359.0" />
+            <TextField fx:id="txtQtd" layoutX="93.0" layoutY="71.0" prefHeight="25.0" prefWidth="69.0" />
+            <TextField fx:id="txtValorCompra" layoutX="304.0" layoutY="71.0" />
+            <TextField fx:id="txtValorVenda" layoutX="93.0" layoutY="101.0" />
+            <DatePicker fx:id="dtpDataCadastro" layoutX="93.0" layoutY="130.0" />
+         </children>
+      </AnchorPane>
+      <AnchorPane layoutX="572.0" layoutY="376.0" prefHeight="199.0" prefWidth="293.0">
+         <children>
+            <Button fx:id="btnNovo" layoutX="17.0" layoutY="55.0" mnemonicParsing="false" onAction="#btnNovoClick" prefHeight="25.0" prefWidth="259.0" text="Novo" />
+            <Button fx:id="btnSalvar" layoutX="17.0" layoutY="86.0" mnemonicParsing="false" onAction="#btnSalvarClick" prefHeight="25.0" prefWidth="259.0" text="Salvar" />
+            <Button fx:id="btnExcluir" layoutX="17.0" layoutY="119.0" mnemonicParsing="false" onAction="#btnExcluirClick" prefHeight="25.0" prefWidth="259.0" text="Excluir" />
+         </children>
+      </AnchorPane>
    </children>
 </AnchorPane>
